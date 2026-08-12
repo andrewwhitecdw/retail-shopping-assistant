@@ -215,11 +215,15 @@ jobs:
           
           # Stop and remove Docker Compose services and their images
           echo "Stopping Docker Compose services and removing images..."
-          cd retail-shopping-assistant
-          docker compose -f docker-compose.yaml down --rmi all 2>/dev/null || true
-          docker compose -f docker-compose-nim-local.yaml down --rmi all 2>/dev/null || true
-          cd ..
-          echo "✅ Docker Compose services and images removed"
+          if [ -d retail-shopping-assistant ]; then
+            cd retail-shopping-assistant
+            docker compose -f docker-compose.yaml down --rmi all 2>/dev/null || true
+            docker compose -f docker-compose-nim-local.yaml down --rmi all 2>/dev/null || true
+            cd ..
+            echo "✅ Docker Compose services and images removed"
+          else
+            echo "⚠️ retail-shopping-assistant directory not found, skipping Docker Compose cleanup"
+          fi
           
           sleep 120 # Wait for 2 minutes to ensure all containers are stopped
 
