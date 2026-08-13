@@ -81,7 +81,7 @@ class ImageEmbeddings(Embeddings):
 
     def embed_documents(self, texts: List[str]) -> List[List[float]]:
         """Generate image embeddings for multiple images"""
-        logging.info(f"ImageEmbeddings | embed_query() | called.")
+        logging.info(f"ImageEmbeddings | embed_documents() | called.")
         return self.retriever.image_embeddings(texts)
 
 
