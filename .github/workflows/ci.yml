@@ -81,8 +81,6 @@ jobs:
           # Function to run a single notebook
           run_notebook() {
             local NOTEBOOK_PATH="$1"
-            local FIX_TRTLLM_PATH="${2:-}"
-            
             local NOTEBOOK_DIR=$(dirname "$NOTEBOOK_PATH")
             local NOTEBOOK_NAME=$(basename "$NOTEBOOK_PATH" .ipynb)
             local OUTPUT_NOTEBOOK="${NOTEBOOK_DIR}/${NOTEBOOK_NAME}_result.ipynb"
