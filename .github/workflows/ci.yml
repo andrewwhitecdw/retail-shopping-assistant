@@ -34,7 +34,7 @@ jobs:
         run: |          
           echo "Installing dependencies ..."
           python -m pip install --upgrade pip
-          pip install ipykernel nbformat
+          pip install ipykernel nbformat papermill nbconvert
           echo "Installing Python kernel..."
           python -m ipykernel install --user --name python3 --display-name "Python 3"
           
