@@ -49,19 +49,26 @@ class TextEmbeddings(Embeddings):
     def __init__(self, retriever):
         self.retriever = retriever
 
+    @staticmethod
+    def _normalize(embedding: List[float]) -> List[float]:
+        """Normalize a vector to unit length and return a plain Python list."""
+        arr = np.asarray(embedding, dtype=float)
+        norm = np.linalg.norm(arr)
+        if norm == 0:
+            return arr.tolist()
+        return (arr / norm).tolist()
+
     def embed_query(self, text: str) -> List[float]:
         """Generate text embedding for a single text"""
         logging.info(f"TextEmbeddings | embed_query() | called.\n\t| input: {text[:50]}")
         res = self.retriever.embed_chunk(text)
-        normed = res / np.linalg.norm(res)
-        return normed
+        return self._normalize(res)
 
     def embed_documents(self, texts: List[str]) -> List[List[float]]:
         """Generate text embeddings for multiple texts"""
         logging.info(f"TextEmbeddings | embed_documents() | called.")
         res = self.retriever.text_embeddings(texts)
-        normed = [list(r/np.linalg.norm(r) for r in res)]
-        return normed
+        return [self._normalize(r) for r in res]
 
 # Defines a type for storing and embedding images.
 class ImageEmbeddings(Embeddings):
